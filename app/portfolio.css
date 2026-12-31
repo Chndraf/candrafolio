@@ -164,10 +164,9 @@
     #candra-portfolio-revision .project-deck {
       grid-area: stage;
       width: 100%;
-      min-height: 195px;
       --deck-spread: 1;
       --deck-angle: 15deg;
-      aspect-ratio: 1.4;
+      aspect-ratio: 8 / 5;
       position: relative;
       isolation: isolate;
       perspective: 1100px;
@@ -175,7 +174,8 @@
     }
     #candra-portfolio-revision .deck-card {
       position: absolute;
-      inset: 11% 12% 3% 1%;
+      inset: 11% 12% auto 1%;
+      aspect-ratio: 16 / 9;
       transform-origin: 82% 78%;
     }
     #candra-portfolio-revision .deck-card[data-depth='0'] { z-index: 3; transform: translate(0, 0) rotate(calc(-2deg * var(--deck-spread))); }
@@ -297,7 +297,7 @@
       #candra-portfolio-revision .identity { font-size: clamp(44px, 8.6vw, 71px); }
       #candra-portfolio-revision .work-grid { grid-template-columns: minmax(0,1fr); grid-template-areas: 'index' 'stage' 'info'; gap: 11px; }
       #candra-portfolio-revision .project-deck { width: min(100%, 580px); margin-top: 9px; }
-      #candra-portfolio-revision .deck-card { inset: 11% 18% 3% 4%; }
+      #candra-portfolio-revision .deck-card { inset-inline: 4% 18%; }
       #candra-portfolio-revision .project-deck { --deck-angle: 10deg; }
       #candra-portfolio-revision .tool-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
       #candra-portfolio-revision .testimonials { grid-template-columns: minmax(0,1fr); }
