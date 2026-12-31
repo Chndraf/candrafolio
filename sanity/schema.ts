@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
-import { messages } from '../lib/portfolio'
+import { experienceCategories, messages } from '../lib/portfolio'
 
 const languages = [{ name: 'id', title: 'Indonesia' }, { name: 'en', title: 'English' }]
 
@@ -77,6 +77,12 @@ const experience = defineType({
   name: 'experience', title: 'Pengalaman', type: 'document', fields: [
     defineField({ name: 'organization', title: 'Organisasi atau acara', type: 'string', validation: rule => rule.required() }),
     defineField({ name: 'role', title: 'Peran', type: 'bilingualText', validation: rule => rule.required() }),
+    defineField({
+      name: 'category', title: 'Kategori', type: 'string',
+      options: { list: experienceCategories.map(({ id, value }) => ({ title: id, value })) },
+      validation: rule => rule.required().custom(value =>
+        !value || experienceCategories.some(category => category.value === value) || 'Pilih kategori yang tersedia.'),
+    }),
     month('start', 'Bulan mulai', true),
     defineField({
       name: 'end', title: 'Bulan selesai', type: 'string', description: 'Kosongkan jika masih aktif. Format YYYY-MM.',

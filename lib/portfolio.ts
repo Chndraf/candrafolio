@@ -52,10 +52,21 @@ export interface Project {
   order: number
 }
 
+export const experienceCategories = [
+  { value: 'work', id: 'Kerja', en: 'Work' },
+  { value: 'internship', id: 'Magang', en: 'Internship' },
+  { value: 'bootcamp', id: 'Bootcamp', en: 'Bootcamp' },
+  { value: 'organization', id: 'Organisasi', en: 'Organizations' },
+  { value: 'volunteer', id: 'Relawan', en: 'Volunteering' },
+] as const
+
+export type ExperienceCategory = (typeof experienceCategories)[number]['value']
+
 export interface Experience {
   _id: string
   organization: string
   role: Localized
+  category?: ExperienceCategory | null
   start: string
   end?: string
   description: Localized
@@ -119,7 +130,7 @@ export const messages = {
     returnImage: 'Kembali ke cuplikan', myRole: 'Kontribusi saya', caseStudy: 'Baca studi kasus',
     offsite: 'Buka proyek', backToWork: 'Kembali ke proyek', tools: 'Keahlian & perangkat',
     skills: 'Keahlian', experience: 'Pengalaman', route: 'Jejak pengalaman',
-    routeIntro: 'Magang, organisasi, dan pengalaman relawan.', present: 'Sekarang',
+    routeIntro: 'Perjalanan kerja, belajar, dan berkontribusi.', present: 'Sekarang',
     credentials: 'Sertifikasi', training: 'Sertifikasi & pelatihan', imagePending: 'Gambar menyusul',
     evidence: 'Lihat bukti', testimonials: 'Testimoni', prev: 'Sebelumnya', next: 'Berikutnya',
     contact: 'Kontak', collaborate: 'Bekerja sama', email: 'Email Candra',
@@ -135,7 +146,7 @@ export const messages = {
     returnImage: 'Back to screenshot', myRole: 'My contribution', caseStudy: 'Read the case study',
     offsite: 'Open project', backToWork: 'Back to projects', tools: 'Skills & tools',
     skills: 'Skills', experience: 'Experience', route: 'Career route',
-    routeIntro: 'Internship, student organizations, and volunteer work.', present: 'Present',
+    routeIntro: 'My experience working, learning, and contributing.', present: 'Present',
     credentials: 'Training', training: 'Certifications & training', imagePending: 'Image to be added',
     evidence: 'View evidence', testimonials: 'Testimonials', prev: 'Previous', next: 'Next',
     contact: 'Contact', collaborate: 'Work with me', email: 'Email Candra',

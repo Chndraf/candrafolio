@@ -394,6 +394,14 @@ html:has(.portfolio-content[inert]) { overflow: hidden; }
   }
   .career-intro h2 { max-width: 4.4em; text-wrap: balance; }
   .career-intro p { margin-top: 20px; color: var(--muted); max-width: 28ch; }
+  .career-timeline { min-width: 0; }
+  .career-group + .career-group { margin-top: clamp(32px, 4vw, 54px); }
+  .career-group h3 {
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    font: 400 clamp(28px, 3vw, 40px)/1.1 var(--serif);
+  }
   .track {
     --path-width: clamp(100px, 11vw, 144px);
     --node-y: 58px;
@@ -495,13 +503,13 @@ html:has(.portfolio-content[inert]) { overflow: hidden; }
   @media (prefers-reduced-motion: no-preference) {
     .route-stop { transition: background-color .25s, color .25s, box-shadow .25s; }
     .track summary::after { transition: background-size .24s; }
-    .track:not([data-restoring]) details::details-content {
+    .career-timeline:not([data-restoring]) .track details::details-content {
       interpolate-size: allow-keywords;
       block-size: 0;
       overflow: hidden;
       transition: block-size .3s ease, content-visibility .3s allow-discrete;
     }
-    .track:not([data-restoring]) details[open]::details-content { block-size: auto; }
+    .career-timeline:not([data-restoring]) .track details[open]::details-content { block-size: auto; }
   }
 }
 

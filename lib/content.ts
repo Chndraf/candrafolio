@@ -21,7 +21,7 @@ const portfolioQuery = `{
     "gallery": gallery[defined(asset)]{${imageFields}}, stack, link, linkLabel, order,
     "image": select(defined(image.asset) => image{${imageFields}})
   },
-  "experiences": *[_type == "experience"] | order(start desc, _createdAt asc){ _id, organization, role, start, end, description },
+  "experiences": *[_type == "experience"] | order(start desc, _createdAt asc){ _id, organization, role, category, start, end, description },
   "skillGroups": *[_type == "skillGroup"] | order(coalesce(order,100) asc, _createdAt asc){ _id, title, skills, order },
   "credentials": *[_type == "credential"] | order(date desc, _createdAt asc){
     _id, title, date, evidence, "image": select(defined(image.asset) => image{${imageFields}})
