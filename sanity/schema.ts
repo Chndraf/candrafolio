@@ -115,6 +115,12 @@ const credential = defineType({
 
 const testimonial = defineType({
   name: 'testimonial', title: 'Testimoni', type: 'document', fields: [
+    defineField({
+      name: 'submittedIn', title: 'Bahasa kiriman pengunjung', type: 'string', readOnly: true,
+      hidden: ({ value }) => !value,
+      options: { list: [{ title: 'Indonesia', value: 'id' }, { title: 'English', value: 'en' }] },
+      description: 'Teks asli disalin ke kedua bahasa. Periksa isinya dan sesuaikan terjemahan sebelum memilih Publish. Untuk menolak kiriman baru, pilih Discard changes pada menu dokumen.',
+    }),
     defineField({ name: 'author', title: 'Nama pemberi testimoni', type: 'string', validation: rule => rule.required() }),
     defineField({ name: 'role', title: 'Konteks kerja sama', type: 'bilingualText', validation: rule => rule.required() }),
     defineField({ name: 'quote', title: 'Kutipan', type: 'bilingualParagraph', validation: rule => rule.required() }),

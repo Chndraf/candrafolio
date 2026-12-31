@@ -2,7 +2,7 @@
 
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
-import { dataset, projectId } from './sanity/env'
+import { apiVersion, dataset, projectId } from './sanity/env'
 import { types } from './sanity/schema'
 
 export const studioConfig = projectId ? defineConfig({
@@ -22,7 +22,15 @@ export const studioConfig = projectId ? defineConfig({
       S.documentTypeListItem('experience').title('Pengalaman'),
       S.documentTypeListItem('skillGroup').title('Kelompok keahlian'),
       S.documentTypeListItem('credential').title('Sertifikasi & pelatihan'),
-      S.documentTypeListItem('testimonial').title('Testimoni'),
+      S.divider(),
+      S.listItem().title('Testimoni masuk').id('incoming-testimonials')
+        .child(S.documentTypeList('testimonial')
+          .title('Menunggu tinjauan')
+          .filter('_type == "testimonial" && defined(submittedIn) && (_id in path("drafts.**") || _originalId in path("drafts.**"))')
+          .apiVersion(apiVersion)
+          .defaultOrdering([{ field: '_createdAt', direction: 'desc' }])
+          .initialValueTemplates([])),
+      S.documentTypeListItem('testimonial').title('Semua testimoni'),
     ]),
   })],
 }) : null

@@ -20,7 +20,7 @@ function visibleText(root: HTMLElement) {
   const blocks = root.querySelectorAll(
     '.toolbar nav, .intro-copy, .cv-action, .availability, .award-row strong, .process h3, .process p, .project-text, .project-actions, .career-intro p, ' +
     '.route-date, .route-meta, .track details[open] p, .skill-panel dl, .credential-list button, ' +
-    '.sheet-label, .quote-card[data-rank="0"] blockquote, .contact p, .case-heading p, .case-section p'
+    '.sheet-label, .testimonial-intro > p, .write-quote, .quote-card[data-rank="0"] blockquote, .contact p, .case-heading p, .case-section p'
   )
   return Array.from(blocks).filter(block => {
     const rect = block.getBoundingClientRect()

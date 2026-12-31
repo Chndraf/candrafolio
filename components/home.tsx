@@ -1,5 +1,6 @@
 import { ArrowUpRight } from './arrow-up-right'
 import { Awards, Process, SkillIcon } from './highlights'
+import { TestimonialForm } from './testimonial-form'
 import { CopyEmail } from './copy-email'
 import { CredentialFolder } from './credential-folder'
 import { Cover } from './cover'
@@ -9,6 +10,7 @@ import { Header } from './header'
 import { PortfolioMotion } from './motion'
 import { local, monthLabel, siteCopy, siteName, type Locale, type Portfolio, type SiteCopy } from '@/lib/portfolio'
 import { siteUrl } from '@/lib/seo'
+import { projectId } from '@/sanity/env'
 
 export function portfolioAnchors(data: Portfolio, copy: SiteCopy): Array<[string, string]> {
   const anchors: Array<[string, string]> = []
@@ -18,7 +20,7 @@ export function portfolioAnchors(data: Portfolio, copy: SiteCopy): Array<[string
   if (data.skillGroups.length) anchors.push(['skills', copy.skills])
   anchors.push(['process', copy.process])
   if (data.credentials.length) anchors.push(['credentials', copy.credentials])
-  if (data.testimonials.length) anchors.push(['testimonials', copy.testimonials])
+  anchors.push(['testimonials', copy.testimonials])
   if (data.profile?.email || data.profile?.github || data.profile?.linkedin || data.profile?.behance || data.profile?.whatsapp) anchors.push(['contact', copy.contact])
   return anchors
 }
@@ -47,6 +49,7 @@ export function Contact({ profile, copy }: { profile: Portfolio['profile']; copy
 
 export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
   const { profile, projects, experiences, skillGroups, credentials, testimonials } = data
+  const canSubmit = Boolean(projectId && process.env.SANITY_TESTIMONIAL_TOKEN?.trim())
   const copy = siteCopy(data, locale)
   const name = profile?.name || siteName
   const [first, ...rest] = name.trim().split(/\s+/)
@@ -148,10 +151,13 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
         <CredentialFolder credentials={credentials} locale={locale} copy={copy} />
       </section>}
 
-      {testimonials.length > 0 && <section className="testimonials" id="testimonials" aria-labelledby="testimonials-title">
-        <h2 className="section-title" id="testimonials-title">{copy.testimonials}</h2>
+      <section className="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+        <div className="testimonial-intro">
+          <h2 className="section-title" id="testimonials-title">{copy.testimonials}</h2>
+          <TestimonialForm locale={locale} fallbackEmail={canSubmit ? undefined : profile?.email} />
+        </div>
         <QuoteDeck quotes={testimonials} locale={locale} copy={copy} />
-      </section>}
+      </section>
 
       <Contact profile={profile} copy={copy} />
     </Cover>

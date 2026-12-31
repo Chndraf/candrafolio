@@ -783,3 +783,139 @@ html:has(.portfolio-content[inert]) { overflow: hidden; }
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* Keep native scrolling and keyboard controls, including high-contrast mode. */
+@media (forced-colors: none) {
+  html, .testimonial-dialog {
+    scrollbar-color: #aaa #141414;
+    scrollbar-width: thin;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html, .testimonial-dialog { scrollbar-width: auto; scrollbar-color: auto; }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar { width: 14px; height: 14px; }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar-track {
+      background: linear-gradient(90deg, #0f0f0f 45%, #363636 45% 55%, #0f0f0f 55%);
+    }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb {
+      min-height: 52px;
+      border: 3px solid transparent;
+      border-radius: 100px;
+      background:
+        repeating-linear-gradient(#505050 0 1px, transparent 1px 3px) center / 4px 7px no-repeat,
+        linear-gradient(#ddd, #919191);
+      background-clip: padding-box;
+    }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb:hover { background-color: white; background-image: linear-gradient(#fff, #ccc); background-size: auto; }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb:active { background: #fff padding-box; }
+    :is(html, .testimonial-dialog)::-webkit-scrollbar-button { display: none; }
+  }
+}
+
+html { scrollbar-gutter: stable; }
+html:has(.testimonial-dialog[open]) { overflow: hidden; }
+#candra-portfolio-revision {
+  .testimonial-intro > p { margin-top: 24px; color: var(--muted); font-size: 15px; }
+  .write-quote, .submit-quote {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    border: 1px solid #999;
+    background: #1117;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    margin-top: 15px;
+  }
+  .write-quote:hover, .write-quote:focus-visible { color: #111; background: #fafafa; border-color: #fafafa; }
+  .testimonial-dialog {
+    width: min(550px, 100% - 28px);
+    max-width: none;
+    max-height: 92dvh;
+    padding: clamp(20px, 5vw, 36px);
+    margin: auto;
+    overscroll-behavior: contain;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 90% 0, #2e2e2e, #161616 65%);
+    border: 1px solid #555;
+    border-radius: 14px;
+    box-shadow: 0 24px 100px #0009;
+  }
+  .testimonial-dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
+  .close-quote {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    border: 1px solid #666;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #222;
+  }
+  .close-quote:hover { background: #444; }
+  .testimonial-dialog h3 {
+    padding-right: 42px;
+    font: 400 clamp(36px, 7.6vw, 54px)/1 var(--serif);
+    letter-spacing: -.025em;
+  }
+  .testimonial-dialog p { margin-top: 12px; color: #ccc; font-size: 15px; overflow-wrap: anywhere; }
+  .testimonial-dialog fieldset {
+    margin: 24px 0 0;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px 14px;
+  }
+  .testimonial-dialog label { font-size: 14px; font-weight: 600; }
+  .quote-message, .quote-consent { grid-column: 1 / -1; }
+  .quote-message > span { display: flex; justify-content: space-between; align-items: baseline; }
+  .quote-message small { color: #aaa; font: 12px monospace; }
+  .testimonial-dialog :is(input:not([type=checkbox]), textarea) {
+    display: block;
+    margin-top: 7px;
+    padding: 11px 12px;
+    width: 100%;
+    font: 400 16px/1.45 'Instrument Sans', Arial, sans-serif;
+    background: #101010;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 5px;
+  }
+  .testimonial-dialog textarea { resize: vertical; min-height: 100px; }
+  .testimonial-dialog :is(input, textarea):focus-visible { outline: 1px solid white; outline-offset: 2px; }
+  .testimonial-dialog .quote-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #ccc;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .quote-consent input { flex: none; width: 17px; height: 17px; accent-color: white; margin: 1px 0; cursor: pointer; }
+  .testimonial-dialog .quote-error { color: #ffc4b4; }
+  .submit-quote { width: 100%; color: #151515; background: #fafafa; border: 0; margin-top: 23px; }
+  .submit-quote:hover { background: #ddd; }
+  .submit-quote:disabled { opacity: .6; cursor: progress; }
+  .quote-success > svg { margin-bottom: 20px; }
+  @media (max-width: 880px) {
+    .testimonial-intro { padding-bottom: 8px; }
+  }
+  @media (max-width: 530px) {
+    .testimonial-dialog fieldset { grid-template-columns: minmax(0,1fr); gap: 12px; margin-top: 16px; }
+    .testimonial-dialog textarea { height: 105px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .testimonial-dialog[open] { animation: dialog-arrive .32s cubic-bezier(.2,.7,.2,1); }
+    .write-quote, .submit-quote { transition: color .2s, background-color .2s, border-color .2s; }
+  }
+}
+@keyframes dialog-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

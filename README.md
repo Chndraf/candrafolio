@@ -44,9 +44,22 @@ Seed mengunggah foto profil, gambar proyek, galeri, dan gambar sertifikat, lalu 
 - **Pengalaman** untuk magang, organisasi, dan kegiatan relawan. Linimasa tersusun dari bulan mulai terbaru.
 - **Kelompok keahlian** untuk menambah kategori atau entri pada kategori yang sudah ada.
 - **Sertifikasi & pelatihan** untuk judul, tanggal, gambar sertifikat, dan tautan verifikasi. Gambar yang diunggah dapat dibuka dari kartu sertifikat.
-- **Testimoni** untuk kutipan, nama, konteks, dan urutan kartu.
+- **Semua testimoni** untuk kutipan, nama, konteks, dan urutan kartu.
 
 Lengkapi kedua kolom bahasa, lalu pilih **Publish**. Urutan proyek, kategori keahlian, dan testimoni mengikuti angka urutan. Sertifikat tersusun dari yang terbaru.
+
+### Tinjau testimoni pengunjung
+
+Di halaman Testimoni, pengunjung mengisi nama, hubungan kerja, kutipan, dan persetujuan publikasi. Formulir tidak meminta alamat email pengunjung.
+
+1. Untuk menerima kiriman langsung, buat token **Editor** khusus lewat **Sanity Manage → API → Tokens**. Simpan sebagai `SANITY_TESTIMONIAL_TOKEN` di **Vercel → Environment Variables → Production** dengan opsi **Sensitive**, lalu deploy ulang. Jangan memakai awalan `NEXT_PUBLIC_` atau memasukkan token ke Git.
+2. Buka [Sanity Studio](https://candrafolio.vercel.app/studio) → **Testimoni masuk**. Kiriman langsung disimpan sebagai draf privat. Hanya pengguna Sanity yang berhak melihat draf yang dapat membacanya.
+3. Periksa nama, konteks, dan kutipan. Teks asli disalin ke kedua bahasa agar dapat langsung ditinjau. Sesuaikan terjemahan dan urutan kartu, lalu pilih **Publish** untuk menyetujui. Untuk menolak, buang draf melalui menu dokumen. Testimoni yang sudah terbit dapat ditarik kembali melalui **Semua testimoni → Unpublish**.
+4. Situs hanya mengambil dokumen terbit. Tunggu sekitar satu menit dan muat ulang jika hasilnya belum terlihat.
+
+Jika token belum dikonfigurasi, tombol **Lanjut ke email** menyiapkan pesan ke alamat kontak dari Profil. Pengunjung harus mengirim sendiri dari aplikasi email. Kiriman ini masuk ke email, sehingga kamu perlu menambahkan testimoni yang disetujui melalui **Semua testimoni**. Alamat email pengirim tidak perlu disalin.
+
+Jalankan `npm test` untuk menguji validasi, perlindungan draf, dan penanganan kegagalan tanpa menulis ke Sanity.
 
 ## Deployment otomatis
 

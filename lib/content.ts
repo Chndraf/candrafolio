@@ -26,7 +26,7 @@ const portfolioQuery = `{
   "credentials": *[_type == "credential"] | order(date desc, _createdAt asc){
     _id, title, date, evidence, "image": select(defined(image.asset) => image{${imageFields}})
   },
-  "testimonials": *[_type == "testimonial"] | order(coalesce(order,100) asc, _createdAt asc){ _id, author, role, quote, order }
+  "testimonials": *[_type == "testimonial" && !(_id in path("drafts.**"))] | order(coalesce(order,100) asc, _createdAt asc){ _id, author, role, quote, order }
 }`
 
 export const getPortfolio = cache(async (): Promise<Portfolio> => {
