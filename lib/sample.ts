@@ -1,0 +1,106 @@
+import type { Credential, Localized, Media, Portfolio, SkillGroup } from './portfolio'
+
+function text(id: string, en: string): Localized {
+  return { id, en }
+}
+
+function media(name: string, width: number, height: number, alt: Localized): Media {
+  return { src: `/media/${name}.jpg`, width, height, alt }
+}
+
+function group(id: string, order: number, title: Localized, rows: [string, string, string][]): SkillGroup {
+  return {
+    _id: id, order, title,
+    skills: rows.map(([name, idDescription, enDescription], index) => ({
+      _key: `skill-${index + 1}`, name, description: text(idDescription, enDescription),
+    })),
+  }
+}
+
+const credentials: Credential[] = [
+  ['samsung', '2026-12', 'Samsung Innovation Campus Batch 8'],
+  ['aws', '2026-07', 'AWS Cloud Practitioner Essentials'],
+  ['data-analyst', '2025-08', 'Mini Bootcamp Data Analyst'],
+  ['revou', '2025-03', 'RevoU Fundamental Software Engineer'],
+  ['udemy', '2024-12', 'HTML, CSS, and JavaScript · Udemy'],
+  ['uiux', '2024-09', 'Webinar UI/UX Design · D4 Manajemen Informatika', 'UI/UX Design Webinar · D4 Informatics Management'],
+].map(([id, date, title, en]) => ({ _id: `credential-${id}`, date, title: text(title, en || title) }))
+
+export const samplePortfolio: Portfolio = {
+  profile: {
+    _id: 'profile', name: 'Candra Febriyanto', role: text('Frontend Developer', 'Frontend Developer'),
+    intro: text(
+      'Saya mengembangkan antarmuka web dan merancang prototipe alur pengguna. Mahasiswa Manajemen Informatika di Universitas Negeri Surabaya.',
+      'I develop web interfaces and prototype user flows. Informatics Management student at Universitas Negeri Surabaya.',
+    ),
+    location: 'Jombang, Indonesia', email: 'febriyantocandra05@gmail.com', github: 'https://github.com/Chndraf', showCover: true,
+    photo: media('portrait', 440, 550, text('Potret Candra Febriyanto', 'Portrait of Candra Febriyanto')),
+  },
+  projects: [
+    {
+      _id: 'project-magicflex', slug: 'magicflex', order: 10, name: 'MagicFlex',
+      role: text('Lead Developer · Finalis LIDM 2026', 'Lead Developer · LIDM 2026 finalist'),
+      summary: text('Gim edukasi untuk belajar CSS Flexbox lewat tantangan visual.', 'An educational game that teaches CSS Flexbox through visual challenges.'),
+      contribution: text('Saya memimpin tim empat orang membangun 25 misi Flexbox dengan validasi CSS dan umpan balik visual.', 'I led a team of four in building 25 Flexbox missions with CSS validation and visual feedback.'),
+      caseStudy: text('MagicFlex memberi pemain umpan balik visual ketika mereka menulis CSS untuk menyelesaikan misi. Saya mengintegrasikan Groq API untuk saran belajar. Progres disimpan melalui fungsi Vercel, Google Apps Script, dan Google Sheets.', 'MagicFlex gives learners visual feedback as they write CSS to complete missions. I integrated the Groq API for learning suggestions. Progress is stored using Vercel functions, Google Apps Script, and Google Sheets.'),
+      image: media('magicflex', 960, 540, text('Tangkapan layar gim MagicFlex', 'MagicFlex game screenshot')),
+      link: 'https://magicflex.my.id/', linkLabel: text('Buka demo', 'Open demo'),
+      stack: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Groq API', 'Google Apps Script'],
+    },
+    {
+      _id: 'project-usaha-kita', slug: 'usaha-kita', order: 20, name: 'Usaha Kita',
+      role: text('UI/UX Designer · Finalis GEMASTIK 2026', 'UI/UX Designer · GEMASTIK 2026 finalist'),
+      summary: text('Prototipe kasir dan pencatatan keuangan untuk UMKM.', 'A point-of-sale and bookkeeping prototype for small businesses.'),
+      contribution: text('Saya merancang pembayaran tunai dan QRIS, lalu memakai Figma Variables untuk menyimulasikan hasil transaksi.', 'I designed the cash and QRIS flows and used Figma variables to simulate payment outcomes.'),
+      caseStudy: text('Prototipe menghubungkan transaksi, persediaan, pengeluaran, serta laporan laba rugi. Saya menggunakan logika kondisional di Figma untuk memperlihatkan respons antarmuka terhadap pilihan pengguna.', 'The prototype connects transactions, inventory, expenses, and profit and loss reports. I used conditional logic in Figma to show how the interface responds to user choices.'),
+      image: media('usaha-kita', 420, 236, text('Cuplikan prototipe pembayaran Usaha Kita', 'Usaha Kita payment prototype preview')),
+      link: 'https://www.figma.com/proto/vUIi5tuE1EvOYzCOeklB97/Usaha-Kita?node-id=816-11306',
+      linkLabel: text('Buka prototipe Figma', 'Open Figma prototype'), stack: ['Figma', 'Variables', 'User flow'],
+    },
+    {
+      _id: 'project-rekat', slug: 'rekat', order: 30, name: 'REKAT', role: text('UI/UX Designer', 'UI/UX Designer'),
+      summary: text('Prototipe pendampingan siswa lintas peran, dari alur Figma sampai demo Flutter.', 'A multi-role student support prototype, from Figma flows to a Flutter demo.'),
+      contribution: text('Saya merancang alur siswa, guru BK, orang tua, dan dinas, beserta komponen Figma yang dapat digunakan ulang.', 'I designed flows for students, counselors, parents, and education agencies, and built reusable Figma components.'),
+      caseStudy: text('Prototipe menggunakan data sesi lokal dan menyimulasikan pengiriman SOS. Alur desain mencakup konsultasi, edukasi, komunitas, dan pelaporan.', 'The prototype uses local session data and simulates SOS dispatch. The design flows cover counseling, education, community, and reporting.'),
+      image: media('rekat', 202, 420, text('Tangkapan layar antarmuka siswa REKAT', 'REKAT student interface screenshot')),
+      link: 'https://github.com/Chndraf/Rekat-mobile', linkLabel: text('Lihat dokumentasi', 'Read documentation'), stack: ['Figma', 'Flutter', 'Dart'],
+    },
+  ],
+  experiences: [
+    { _id: 'experience-datanusa', organization: 'CV Inovasi Datanusa', role: text('Web Development Intern', 'Web Development Intern'), start: '2026-06', end: '2026-12', description: text('Mengintegrasikan API untuk membuat soal otomatis dan merancang ulang antarmuka web di Figma.', 'Integrated an API for automated question generation and redesigned web interfaces in Figma.') },
+    { _id: 'experience-ieee', organization: 'IEEE Student Branch UNESA', role: text('Staf Media Kreatif', 'Creative Media Staff'), start: '2026-02', description: text('Mendesain materi publikasi dan berkolaborasi dalam perencanaan konten.', 'Designed publication assets and collaborated on content planning.') },
+    { _id: 'experience-iscev', organization: 'ISCEV 2026', role: text('Relawan Desain, Dokumentasi & Multimedia', 'Design, Documentation & Multimedia Volunteer'), start: '2025-12', end: '2026-01', description: text('Merancang identitas visual acara, mendokumentasikan kegiatan lewat foto dan video, serta menyunting konten highlight.', 'Created visual identity assets, documented the event in photos and video, and edited highlight content.') },
+    { _id: 'experience-lkmm', organization: 'LKMM-TD HIMAFORTIC 2025', role: text('Relawan Publikasi, Desain & Dokumentasi', 'Publications, Design & Documentation Volunteer'), start: '2025-10', end: '2025-11', description: text('Menyusun jadwal publikasi, mendesain feed, story, dan banner, serta berkoordinasi untuk dokumentasi acara.', 'Planned the publication schedule, designed social posts and banners, and coordinated event documentation.') },
+    { _id: 'experience-edicy', organization: 'EDICY 2025', role: text('Relawan Divisi Acara', 'Events Volunteer'), start: '2025-09', end: '2025-10', description: text('Meriset tema, menyusun rundown dan teknis acara, serta mengembangkan ide sesi interaktif untuk peserta.', 'Researched event themes, prepared the run of show, and proposed interactive activities for participants.') },
+    { _id: 'experience-magazine', organization: 'SMA Darul Ulum 2 Unggulan BPPT Jombang', role: text('Anggota Tim Majalah Sekolah', 'School Magazine Team Member'), start: '2023-09', end: '2023-12', description: text('Mendesain tata letak majalah dan mengelola ilustrasi, foto, serta ikon bersama tim.', 'Designed magazine layouts and organized illustrations, photos, and icons with the editorial team.') },
+    { _id: 'experience-creative', organization: 'Asrama Pondok Pesantren Darul Ulum', role: text('Koordinator Tim Kreatif', 'Creative Team Coordinator'), start: '2023-07', end: '2024-01', description: text('Mengoordinasikan pekerjaan kreatif, mengelola media sosial, dan membantu produksi poster serta banner.', 'Coordinated creative work, managed social media, and helped produce posters and banners.') },
+  ],
+  skillGroups: [
+    group('skills-frontend', 10, text('Frontend', 'Frontend'), [
+      ['HTML, CSS & Tailwind CSS', 'Tata letak dan styling responsif.', 'Responsive page layout and styling.'],
+      ['JavaScript & TypeScript', 'Interaksi antarmuka dan kode bertipe.', 'Interface interactions and typed code.'],
+      ['React & Next.js', 'Komponen yang dapat digunakan ulang dan halaman web.', 'Reusable components and web pages.'],
+    ]),
+    group('skills-design', 20, text('Desain & prototipe', 'Design & prototyping'), [
+      ['Figma', 'Wireframe, user flow, dan prototipe interaktif.', 'Wireframes, user flows, and interactive prototypes.'],
+      ['Design system', 'Komponen yang konsisten untuk antarmuka lintas peran.', 'Reusable components for interfaces with multiple roles.'],
+      ['Flutter & Dart', 'Pembuatan prototipe aplikasi mobile.', 'Mobile app prototyping.'],
+    ]),
+    group('skills-backend', 30, text('Backend & data', 'Backend & data'), [
+      ['Node.js & Express', 'Logika server dan REST API.', 'Server-side logic and REST APIs.'],
+      ['SQL', 'Kueri dan pengelolaan data relasional.', 'Querying and organizing relational data.'],
+      ['REST API', 'Menghubungkan layanan seperti Groq untuk MagicFlex.', 'Connecting services such as Groq for MagicFlex.'],
+    ]),
+    group('skills-tools', 40, text('Perangkat kerja', 'Development tools'), [
+      ['Git & GitHub', 'Kontrol versi dan kolaborasi kode.', 'Version control and code collaboration.'],
+      ['Vercel', 'Deployment web dan fungsi serverless.', 'Web deployments and serverless functions.'],
+      ['Google Apps Script', 'Otomasi alur kerja dengan Google Sheets.', 'Workflow automation with Google Sheets.'],
+    ]),
+  ],
+  credentials,
+  testimonials: [
+    { _id: 'testimonial-ima', order: 10, author: 'Ima Umiatul C.', role: text('Rekan lomba desain UI/UX', 'UI/UX design competition teammate'), quote: text('Ide desainnya selalu segar dan dia paham betul cara membuat antarmuka yang rapi sekaligus nyaman digunakan pengguna.', 'Candra brings fresh design ideas and knows how to make interfaces that are clean and easy to use.') },
+    { _id: 'testimonial-ahnaf', order: 20, author: 'Ahnaf Zenoaji', role: text('Rekan proyek aplikasi mobile', 'Mobile app project teammate'), quote: text('Logika kodingnya kuat dan dia sangat tanggap kalau ada error atau bug.', 'He has strong coding logic and responds quickly when an error or bug comes up.') },
+    { _id: 'testimonial-rizky', order: 30, author: 'Rizky Putra Kusuma', role: text('Rekan proyek website', 'Web project teammate'), quote: text('Pemahamannya yang bagus soal alur front-end sampai database bikin pengembangan web jadi jauh lebih mudah.', 'His understanding of how the front end connects to the database makes web development much easier.') },
+  ],
+}
