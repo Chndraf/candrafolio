@@ -60,8 +60,8 @@ export async function POST(request: Request) {
   const { author, role, quote, locale } = data
   const fingerprint = createHash('sha256').update(JSON.stringify([author, role, quote])).digest('hex')
   const id = 'visitor-' + fingerprint
-  const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false, timeout: 8000 })
   try {
+    const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false, timeout: 8000, maxRetries: 0 })
     // Never replace an approved testimonial or an editor's in-progress changes.
     if (!await client.getDocument(id)) {
       await client.createIfNotExists({

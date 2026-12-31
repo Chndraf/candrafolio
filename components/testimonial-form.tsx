@@ -8,8 +8,6 @@ const messages = {
   id: {
     invite: 'Pernah bekerja sama dengan saya?',
     write: 'Tulis testimoni', intro: 'Candra akan meninjau testimonimu sebelum menerbitkannya.',
-    email: 'Lanjut ke email', emailHint: 'Kirim lewat aplikasi email ke',
-    emailReview: 'Candra akan meninjau isinya sebelum diterbitkan.',
     author: 'Nama', authorHint: 'Nama yang akan ditampilkan',
     role: 'Hubungan kerja', roleHint: 'Misalnya, rekan satu tim',
     quote: 'Testimoni', quoteHint: 'Apa yang paling berkesan dari kerja sama kita?',
@@ -17,14 +15,13 @@ const messages = {
     send: 'Kirim testimoni', sending: 'Mengirim…', close: 'Tutup', done: 'Selesai',
     thanks: 'Terima kasih!', received: 'Testimonimu sudah diterima. Candra akan meninjaunya sebelum tampil di website.',
     invalid: 'Lengkapi nama, hubungan kerja, dan testimoni minimal 10 karakter.',
+    unavailable: 'Pengiriman sedang tidak tersedia. Testimonimu belum terkirim. Coba lagi nanti.',
     busy: 'Terlalu banyak kiriman. Coba lagi dalam satu menit.',
     failed: 'Testimoni belum terkirim. Tulisanmu masih ada, silakan coba lagi.',
   },
   en: {
     invite: 'Have we worked together?',
     write: 'Write a testimonial', intro: 'Candra will review your testimonial before publishing it.',
-    email: 'Continue to email', emailHint: 'Send your testimonial via your email app to',
-    emailReview: 'Candra will review it before publishing.',
     author: 'Name', authorHint: 'Your public name',
     role: 'Working relationship', roleHint: 'For example, teammate',
     quote: 'Testimonial', quoteHint: 'What stood out about working together?',
@@ -32,12 +29,13 @@ const messages = {
     send: 'Send testimonial', sending: 'Sending…', close: 'Close', done: 'Done',
     thanks: 'Thank you!', received: 'Your testimonial has been received. Candra will review it before it appears on the website.',
     invalid: 'Add your name, working relationship and at least 10 characters of feedback.',
+    unavailable: 'Submissions are temporarily unavailable. Your testimonial was not sent. Please try again later.',
     busy: 'Too many submissions. Please try again in a minute.',
     failed: 'Your testimonial could not be sent. Your text is still here, please try again.',
   },
 }
 
-export function TestimonialForm({ locale, fallbackEmail }: { locale: Locale; fallbackEmail?: string }) {
+export function TestimonialForm({ locale }: { locale: Locale }) {
   const copy = messages[locale]
   const dialog = useRef<HTMLDialogElement>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
@@ -51,17 +49,11 @@ export function TestimonialForm({ locale, fallbackEmail }: { locale: Locale; fal
     const form = event.currentTarget
     const fields = new FormData(form)
     const payload = { ...Object.fromEntries(fields), locale, consent: fields.has('consent') }
-    const data = parseSubmission(payload)
-    if (!data) {
+    if (!parseSubmission(payload)) {
       setError(copy.invalid)
       return
     }
     setError('')
-    if (fallbackEmail) {
-      const body = [data.author, data.role, '', data.quote, '', copy.consent].join('\r\n')
-      window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(copy.quote + ' — Candrafolio')}&body=${encodeURIComponent(body)}`
-      return
-    }
     setStatus('sending')
     try {
       const response = await fetch('/api/testimonials', {
@@ -74,7 +66,8 @@ export function TestimonialForm({ locale, fallbackEmail }: { locale: Locale; fal
         setStatus('sent')
         return
       }
-      setError(response.status === 429 ? copy.busy : response.status === 400 ? copy.invalid : copy.failed)
+      const errors: Record<number, string> = { 400: copy.invalid, 429: copy.busy, 503: copy.unavailable }
+      setError(errors[response.status] ?? copy.failed)
     } catch {
       setError(copy.failed)
     }
@@ -102,7 +95,7 @@ export function TestimonialForm({ locale, fallbackEmail }: { locale: Locale; fal
         <button type="button" className="submit-quote" onClick={() => dialog.current?.close()}>{copy.done}</button>
       </div> : <form onSubmit={submit} aria-busy={sending}>
         <h3 id="write-title">{copy.write}</h3>
-        <p>{fallbackEmail ? <>{copy.emailHint} <strong>{fallbackEmail}</strong>. {copy.emailReview}</> : copy.intro}</p>
+        <p>{copy.intro}</p>
         <fieldset disabled={sending}>
           <label>{copy.author}
             <input name="author" autoComplete="name" required maxLength={limits.author} placeholder={copy.authorHint} />
@@ -122,7 +115,7 @@ export function TestimonialForm({ locale, fallbackEmail }: { locale: Locale; fal
         </fieldset>
         {error && <p className="quote-error" role="alert">{error}</p>}
         <button type="submit" className="submit-quote" disabled={sending}>
-          {sending ? copy.sending : fallbackEmail ? copy.email : copy.send}
+          {sending ? copy.sending : copy.send}
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" strokeWidth="1.6">
             <path d="M2 10h15m-6-6 6 6-6 6" />
           </svg>

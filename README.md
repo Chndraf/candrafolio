@@ -57,7 +57,7 @@ Di halaman Testimoni, pengunjung mengisi nama, hubungan kerja, kutipan, dan pers
 3. Periksa nama, konteks, dan kutipan. Teks asli disalin ke kedua bahasa agar dapat langsung ditinjau. Sesuaikan terjemahan dan urutan kartu, lalu pilih **Publish** untuk menyetujui. Untuk menolak, buang draf melalui menu dokumen. Testimoni yang sudah terbit dapat ditarik kembali melalui **Semua testimoni → Unpublish**.
 4. Situs hanya mengambil dokumen terbit. Tunggu sekitar satu menit dan muat ulang jika hasilnya belum terlihat.
 
-Jika token belum dikonfigurasi, tombol **Lanjut ke email** menyiapkan pesan ke alamat kontak dari Profil. Pengunjung harus mengirim sendiri dari aplikasi email. Kiriman ini masuk ke email, sehingga kamu perlu menambahkan testimoni yang disetujui melalui **Semua testimoni**. Alamat email pengirim tidak perlu disalin.
+Tombol **Kirim testimoni** mengirim langsung ke `/api/testimonials`. Server menulis ke Sanity tanpa membuka aplikasi email. Jika token belum tersedia atau akses ditolak, pengunjung melihat pesan gagal dan isian tetap tersedia di formulir. Untuk mengaktifkannya setelah mengganti token, deploy ulang environment Production.
 
 Jalankan `npm test` untuk menguji validasi, perlindungan draf, dan penanganan kegagalan tanpa menulis ke Sanity.
 

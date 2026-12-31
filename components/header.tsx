@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { ScrollRuler } from './scroll-ruler'
 import { prepareLanguageFlip } from './language-flip'
 import type { Locale, SiteCopy } from '@/lib/portfolio'
 
@@ -60,6 +61,7 @@ export function Header({ locale, name, copy, anchors, subpath = '' }: {
       </Link>)}
     </div>
   </header>
+  <ScrollRuler locale={locale} />
   <a className="back-top" href="#top" hidden={!showTop} aria-label={locale === 'id' ? 'Kembali ke atas' : 'Back to top'}>↑</a>
   </>
 }

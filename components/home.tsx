@@ -10,7 +10,6 @@ import { Header } from './header'
 import { PortfolioMotion } from './motion'
 import { local, monthLabel, siteCopy, siteName, type Locale, type Portfolio, type SiteCopy } from '@/lib/portfolio'
 import { siteUrl } from '@/lib/seo'
-import { projectId } from '@/sanity/env'
 
 export function portfolioAnchors(data: Portfolio, copy: SiteCopy): Array<[string, string]> {
   const anchors: Array<[string, string]> = []
@@ -49,7 +48,6 @@ export function Contact({ profile, copy }: { profile: Portfolio['profile']; copy
 
 export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
   const { profile, projects, experiences, skillGroups, credentials, testimonials } = data
-  const canSubmit = Boolean(projectId && process.env.SANITY_TESTIMONIAL_TOKEN?.trim())
   const copy = siteCopy(data, locale)
   const name = profile?.name || siteName
   const [first, ...rest] = name.trim().split(/\s+/)
@@ -154,7 +152,7 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
       <section className="testimonials" id="testimonials" aria-labelledby="testimonials-title">
         <div className="testimonial-intro">
           <h2 className="section-title" id="testimonials-title">{copy.testimonials}</h2>
-          <TestimonialForm locale={locale} fallbackEmail={canSubmit ? undefined : profile?.email} />
+          <TestimonialForm locale={locale} />
         </div>
         <QuoteDeck quotes={testimonials} locale={locale} copy={copy} />
       </section>

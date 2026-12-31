@@ -784,34 +784,58 @@ html:has(.portfolio-content[inert]) { overflow: hidden; }
   to { transform: scaleX(1); }
 }
 
-/* Keep native scrolling and keyboard controls, including high-contrast mode. */
+/* Keep native scrolling until the interactive ruler is ready. */
 @media (forced-colors: none) {
-  html, .testimonial-dialog {
-    scrollbar-color: #aaa #141414;
-    scrollbar-width: thin;
-  }
-  @supports selector(::-webkit-scrollbar) {
-    html, .testimonial-dialog { scrollbar-width: auto; scrollbar-color: auto; }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar { width: 14px; height: 14px; }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar-track {
-      background: linear-gradient(90deg, #0f0f0f 45%, #363636 45% 55%, #0f0f0f 55%);
-    }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb {
-      min-height: 52px;
-      border: 3px solid transparent;
-      border-radius: 100px;
-      background:
-        repeating-linear-gradient(#505050 0 1px, transparent 1px 3px) center / 4px 7px no-repeat,
-        linear-gradient(#ddd, #919191);
-      background-clip: padding-box;
-    }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb:hover { background-color: white; background-image: linear-gradient(#fff, #ccc); background-size: auto; }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar-thumb:active { background: #fff padding-box; }
-    :is(html, .testimonial-dialog)::-webkit-scrollbar-button { display: none; }
-  }
+  html:has(.scroll-ruler:not([hidden])) { scrollbar-width: none; }
+  html:has(.scroll-ruler:not([hidden]))::-webkit-scrollbar { display: none; }
+  .testimonial-dialog { scrollbar-width: thin; scrollbar-color: #888 #181818; }
 }
-
-html { scrollbar-gutter: stable; }
+.scroll-ruler {
+  position: fixed;
+  z-index: 9;
+  right: env(safe-area-inset-right, 0px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(22px, 5vw, 55px);
+  height: 137px;
+  padding-block: 19px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.scroll-ruler span {
+  height: 3px;
+  margin-left: 18%;
+  width: 14.5%;
+  background: #484848;
+  transform: scaleY(.75);
+}
+.scroll-ruler span[data-distance="3"] { width: 24%; }
+.scroll-ruler span[data-distance="2"] { width: 33%; }
+.scroll-ruler span[data-distance="1"] { width: 46%; }
+.scroll-ruler span[data-distance="0"] { width: 60%; background: #fff; transform: none; }
+.scroll-ruler:is(:hover, :focus-within) span:not([data-distance="0"]) { background: #858585; }
+.scroll-ruler input {
+  position: absolute;
+  writing-mode: vertical-lr;
+  direction: ltr;
+  inset: 11px 0 7px;
+  width: 100%;
+  height: calc(100% - 18px);
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.scroll-ruler input:active { cursor: grabbing; }
+.scroll-ruler:has(:focus-visible) { outline: 2px solid white; outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-ruler span { transition: width .22s ease, background-color .18s, transform .18s; }
+}
+@media (forced-colors: active) {
+  .scroll-ruler { display: none; }
+}
+html:has(.opening-cover, .testimonial-dialog[open]) .scroll-ruler { visibility: hidden; }
 html:has(.testimonial-dialog[open]) { overflow: hidden; }
 #candra-portfolio-revision {
   .testimonial-intro > p { margin-top: 24px; color: var(--muted); font-size: 15px; }
