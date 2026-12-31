@@ -21,6 +21,13 @@ const hideOnSite = defineField({
   name: 'hideOnSite', title: 'Sembunyikan dari website', type: 'boolean', initialValue: false,
   description: 'Aktifkan lalu pilih Publish. Konten tetap tersimpan di Sanity. Nonaktifkan dan terbitkan lagi untuk menampilkannya kembali.',
 })
+const cvPdf = (name: 'cvId' | 'cvEn', title: string) => defineField({
+  name, title, type: 'file',
+  options: { accept: 'application/pdf,.pdf' },
+  description: 'Unggah PDF yang boleh diunduh pengunjung, lalu pilih Publish. Jika hanya satu versi diunggah, file tersebut dipakai untuk kedua bahasa.',
+  validation: rule => rule.custom(value =>
+    !value?.asset || value.asset._ref.endsWith('-pdf') || 'Pilih file PDF.'),
+})
 const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/
 const month = (name: string, title: string, required = false) => defineField({
   name, title, type: 'string', description: 'Gunakan format YYYY-MM, misalnya 2026-12.',
@@ -37,6 +44,8 @@ const profile = defineType({
     defineField({ name: 'role', title: 'Posisi utama', type: 'bilingualText', validation: rule => rule.required() }),
     defineField({ name: 'intro', title: 'Profil singkat', type: 'bilingualParagraph', validation: rule => rule.required() }),
     defineField({ name: 'photo', title: 'Foto profil', type: 'image', options: { hotspot: true }, fields: [alt] }),
+    cvPdf('cvId', 'CV PDF — Bahasa Indonesia'),
+    cvPdf('cvEn', 'CV PDF — English'),
     defineField({ name: 'location', title: 'Lokasi publik', type: 'string' }),
     defineField({ name: 'email', title: 'Email kerja sama', type: 'string', validation: rule => rule.email() }),
     defineField({ name: 'github', title: 'URL GitHub', type: 'url', validation: rule => rule.uri({ scheme: ['https'] }) }),

@@ -24,6 +24,7 @@ export interface Profile {
   whatsapp?: string
   availability?: Localized
   photo?: Media
+  cv?: Partial<Record<Locale, string | null>>
   showCover?: boolean
   coverTitle?: Localized
   coverSubtitle?: Localized

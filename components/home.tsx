@@ -51,6 +51,9 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
   const { profile, projects, experiences, skillGroups, credentials, testimonials } = data
   const copy = siteCopy(data, locale)
   const name = profile?.name || siteName
+  const uploadedCv = profile?.cv?.[locale] || profile?.cv?.id || profile?.cv?.en
+  const cvFilename = uploadedCv ? 'CV-Candra-Febriyanto.pdf' : `CV-Candra-Febriyanto-${locale.toUpperCase()}.pdf`
+  const cvHref = uploadedCv ? `${uploadedCv}?dl=${cvFilename}` : `/${cvFilename}`
   const [first, ...rest] = name.trim().split(/\s+/)
   const role = local(profile?.role, locale)
   const intro = local(profile?.intro, locale)
@@ -79,7 +82,7 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
             {intro && <p className="intro-copy">{intro}</p>}
             <div className="hero-actions">
               {projects.length > 0 && <a className="primary-action" href="#projects"><span>{copy.viewWork}</span><span aria-hidden="true">↓</span></a>}
-              <a className="cv-action" download href={`/CV-Candra-Febriyanto-${locale.toUpperCase()}.pdf`}>
+              <a className="cv-action" download={cvFilename} href={cvHref}>
                 {copy.download}
                 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />

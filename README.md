@@ -15,7 +15,7 @@ Buka `http://localhost:3000`. Selama Sanity belum dihubungkan, halaman publik me
 
 ## Memperbarui CV dan konten
 
-Tombol **Unduh CV** memilih PDF sesuai bahasa halaman. Untuk menggantinya, simpan PDF baru dengan nama yang sama di `public/CV-Candra-Febriyanto-ID.pdf` dan `public/CV-Candra-Febriyanto-EN.pdf`. Semua berkas di `public/` bisa diakses oleh pengunjung.
+Untuk mengganti CV, buka **Profil & foto** di Sanity Studio, unggah PDF di kolom **CV PDF — Bahasa Indonesia** atau **CV PDF — English**, lalu pilih **Publish**. Jika hanya satu versi diunggah, file itu dipakai di kedua bahasa. Tombol **Unduh CV** memakai PDF bawaan dari folder `public/` hingga ada unggahan yang diterbitkan.
 
 Tanpa Sanity, edit konten di `lib/sample.ts`, terjemahan tombol dan judul di `lib/portfolio.ts`, serta empat langkah proses kerja di `components/highlights.tsx`. Menu **Prestasi** dan bagian setelah **Proyek pilihan** muncul ketika ada proyek dengan kolom `award` terisi. Tahun diambil dari `awardYear`. Setiap prestasi tertaut ke studi kasus proyek tersebut.
 

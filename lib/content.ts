@@ -14,7 +14,11 @@ const visibleOnSite = 'coalesce(hideOnSite, false) == false'
 const portfolioQuery = `{
   "profile": *[_id == "profile" && _type == "profile"][0]{
     _id, name, role, intro, location, email, github, linkedin, behance, whatsapp, availability, showCover, coverTitle, coverSubtitle, seoTitle, seoDescription,
-    "photo": select(defined(photo.asset) => photo{${imageFields}})
+    "photo": select(defined(photo.asset) => photo{${imageFields}}),
+    "cv": {
+      "id": select(cvId.asset->mimeType == "application/pdf" => cvId.asset->url),
+      "en": select(cvEn.asset->mimeType == "application/pdf" => cvEn.asset->url)
+    }
   },
   "siteCopy": *[_id == "siteCopy" && _type == "siteCopy"][0],
   "projects": *[_type == "project" && defined(slug.current) && ${visibleOnSite}] | order(coalesce(order,100) asc, _createdAt asc){
