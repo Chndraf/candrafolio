@@ -14,6 +14,7 @@ export function ScrollRuler({ locale }: { locale: Locale }) {
   useEffect(() => {
     const input = slider.current!
     let hideTimer: number | undefined
+    let restingY = window.scrollY
 
     function sync() {
       const limit = scrollLimit()
@@ -24,9 +25,17 @@ export function ScrollRuler({ locale }: { locale: Locale }) {
 
     function onScroll() {
       sync()
-      setScrolling(true)
+      // Mobile browsers can nudge the page a few pixels on initial anchor navigation.
+      if (hideTimer === undefined) {
+        if (Math.abs(window.scrollY - restingY) < 5) return
+        setScrolling(true)
+      }
       window.clearTimeout(hideTimer)
-      hideTimer = window.setTimeout(() => setScrolling(false), 400)
+      hideTimer = window.setTimeout(() => {
+        restingY = window.scrollY
+        hideTimer = undefined
+        setScrolling(false)
+      }, 400)
     }
 
     sync()
