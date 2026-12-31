@@ -19,7 +19,7 @@ function visibleText(root: HTMLElement) {
   // Animate whole text blocks, never the individual letters of long paragraphs.
   const blocks = root.querySelectorAll(
     '.toolbar nav, .intro-copy, .cv-action, .availability, .award-row strong, .process h3, .process p, .project-text, .project-actions, .career-intro p, ' +
-    '.route-date, .route-meta, .track details[open] p, .skill-panel dl, .credential-list button, ' +
+    '.career-group h3, .route-date, .route-meta, .track details[open] p, .skill-panel dl, .credential-list button, ' +
     '.sheet-label, .testimonial-intro > p, .write-quote, .quote-card[data-rank="0"] blockquote, .contact p, .case-heading p, .case-section p'
   )
   return Array.from(blocks).filter(block => {
@@ -66,8 +66,8 @@ export function startLanguageFlip(root: HTMLElement) {
   } catch { return }
   if (!change || Date.now() - change.time > 30000 || change.locale !== document.documentElement.lang) return
 
-  const track = root.querySelector<HTMLElement>('.track')
-  if (track) track.dataset.restoring = ''
+  const timeline = root.querySelector<HTMLElement>('.career-timeline')
+  if (timeline) timeline.dataset.restoring = ''
   const entries = Array.from(root.querySelectorAll<HTMLElement>('[data-experience]'))
   for (const entry of entries) {
     const details = entry.querySelector('details')
@@ -82,7 +82,7 @@ export function startLanguageFlip(root: HTMLElement) {
     sessionStorage.removeItem(key)
     const top = anchor ? window.scrollY + anchor.getBoundingClientRect().top - (change.offset ?? 0) : change.y
     window.scrollTo({ top, behavior: 'instant' })
-    if (track) delete track.dataset.restoring
+    if (timeline) delete timeline.dataset.restoring
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const labels = root.querySelectorAll('.hero .primary-action > span:first-child, h2, .case-page > .link-plain')
@@ -113,7 +113,7 @@ export function startLanguageFlip(root: HTMLElement) {
 
   return () => {
     cancelAnimationFrame(frame)
-    if (track) delete track.dataset.restoring
+    if (timeline) delete timeline.dataset.restoring
     animations.forEach(animation => animation.cancel())
     tween?.kill()
     split?.revert()

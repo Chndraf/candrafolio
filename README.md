@@ -41,7 +41,7 @@ Seed mengunggah foto profil, gambar proyek, galeri, dan gambar sertifikat, lalu 
 - **Profil & foto** untuk nama, posisi, ringkasan, foto, cover, ketersediaan kerja, kontak, dan metadata SEO. Tautan LinkedIn, Behance, serta WhatsApp Bisnis hanya tampil bila diisi. Klik bidang **Foto profil** untuk mengganti gambar.
 - **Teks website** untuk judul bagian, navigasi, tombol, dan teks singkat Indonesia serta Inggris.
 - **Proyek** untuk menambah proyek, galeri, tautan, kontribusi, teknologi, prestasi, tahun, dan studi kasus. Isi tantangan, pendekatan di bagian **Isi studi kasus**, dan hasil. Gunakan **Generate** pada alamat studi kasus, lalu cek alamatnya sebelum terbit.
-- **Pengalaman** menampilkan daftar kategori Kerja, Magang, Bootcamp, Organisasi, dan Relawan di Studio. Website menyatukannya dalam satu linimasa dengan urutan kategori yang sama dan tanggal mulai terbaru di tiap kategori.
+- **Pengalaman** menampilkan daftar kategori Kerja, Magang, Bootcamp, Organisasi, dan Relawan di Studio. Website menampilkan kelompok dalam urutan yang sama dengan tanggal mulai terbaru di tiap kategori.
 - **Kelompok keahlian** untuk menambah kategori atau entri pada kategori yang sudah ada.
 - **Sertifikasi & pelatihan** untuk judul, tanggal, gambar sertifikat, dan tautan verifikasi. Gambar yang diunggah dapat dibuka dari kartu sertifikat.
 - **Semua testimoni** untuk kutipan, nama, konteks, dan urutan kartu.
