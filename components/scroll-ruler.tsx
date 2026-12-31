@@ -34,7 +34,7 @@ export function ScrollRuler({ locale }: { locale: Locale }) {
     {ticks.map(index => <span key={index} aria-hidden="true" data-distance={Math.abs(index - active)} />)}
     <input ref={slider} type="range" min={0} max={100} step="any" defaultValue={0}
       aria-label={locale === 'id' ? 'Posisi gulir halaman' : 'Page scroll position'}
-      aria-orientation="vertical"
+      aria-orientation="horizontal"
       onChange={event => window.scrollTo({
         top: event.currentTarget.valueAsNumber / 100 * scrollLimit(), behavior: 'instant',
       })} />
