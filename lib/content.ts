@@ -10,23 +10,27 @@ const client = projectId ? createClient({
 }) : null
 
 const imageFields = `alt, "src":asset->url, "width":asset->metadata.dimensions.width, "height":asset->metadata.dimensions.height`
+const visibleOnSite = 'coalesce(hideOnSite, false) == false'
 const portfolioQuery = `{
   "profile": *[_id == "profile" && _type == "profile"][0]{
     _id, name, role, intro, location, email, github, linkedin, behance, whatsapp, availability, showCover, coverTitle, coverSubtitle, seoTitle, seoDescription,
     "photo": select(defined(photo.asset) => photo{${imageFields}})
   },
   "siteCopy": *[_id == "siteCopy" && _type == "siteCopy"][0],
-  "projects": *[_type == "project" && defined(slug.current)] | order(coalesce(order,100) asc, _createdAt asc){
-    _id, "slug":slug.current, name, role, summary, contribution, caseStudy, challenge, outcome, award, awardYear, source,
-    "gallery": gallery[defined(asset)]{${imageFields}}, stack, link, linkLabel, order,
+  "projects": *[_type == "project" && defined(slug.current) && ${visibleOnSite}] | order(coalesce(order,100) asc, _createdAt asc){
+    _id, "slug":slug.current, name, role, summary, contribution, caseStudy, challenge, outcome, source,
+    "award": select(hideAward != true => award),
+    "awardYear": select(hideAward != true => awardYear),
+    "gallery": gallery[defined(asset) && ${visibleOnSite}]{${imageFields}}, stack, link, linkLabel, order,
     "image": select(defined(image.asset) => image{${imageFields}})
   },
-  "experiences": *[_type == "experience"] | order(start desc, _createdAt asc){ _id, organization, role, category, start, end, description },
-  "skillGroups": *[_type == "skillGroup"] | order(coalesce(order,100) asc, _createdAt asc){ _id, title, skills, order },
-  "credentials": *[_type == "credential"] | order(date desc, _createdAt asc){
+  "experiences": *[_type == "experience" && ${visibleOnSite}] | order(start desc, _createdAt asc){ _id, organization, role, category, start, end, description },
+  "skillGroups": *[_type == "skillGroup" && ${visibleOnSite} && count(skills[${visibleOnSite}]) > 0]
+    | order(coalesce(order,100) asc, _createdAt asc){ _id, title, "skills": skills[${visibleOnSite}]{ _key, name, description }, order },
+  "credentials": *[_type == "credential" && ${visibleOnSite}] | order(date desc, _createdAt asc){
     _id, title, date, evidence, "image": select(defined(image.asset) => image{${imageFields}})
   },
-  "testimonials": *[_type == "testimonial" && !(_id in path("drafts.**"))] | order(coalesce(order,100) asc, _createdAt asc){ _id, author, role, quote, order }
+  "testimonials": *[_type == "testimonial" && ${visibleOnSite} && !(_id in path("drafts.**"))] | order(coalesce(order,100) asc, _createdAt asc){ _id, author, role, quote, order }
 }`
 
 export const getPortfolio = cache(async (): Promise<Portfolio> => {
