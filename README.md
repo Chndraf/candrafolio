@@ -1,6 +1,6 @@
 # Portofolio Candra Febriyanto
 
-Portofolio bilingual Next.js dengan Sanity Studio di `/studio`. Halaman Indonesia ada di `/id` dan halaman Inggris di `/en`. Desain mengikuti mockup yang disetujui, termasuk cover, galeri proyek, linimasa, keahlian berbasis teks, sertifikat, dan kartu testimoni.
+Portofolio bilingual Next.js dengan Sanity Studio di `/studio`. Halaman Indonesia ada di `/id` dan halaman Inggris di `/en`. Halaman utama memuat profil, proyek pilihan, prestasi, pengalaman, keahlian, proses kerja, sertifikasi, testimoni, dan kontak.
 
 ## Jalankan di komputer lokal
 
@@ -12,6 +12,12 @@ npm run dev
 ```
 
 Buka `http://localhost:3000`. Selama Sanity belum dihubungkan, halaman publik memakai konten awal lokal agar desain bisa ditinjau.
+
+## Memperbarui CV dan konten
+
+Tombol **Unduh CV** memilih PDF sesuai bahasa halaman. Untuk menggantinya, simpan PDF baru dengan nama yang sama di `public/CV-Candra-Febriyanto-ID.pdf` dan `public/CV-Candra-Febriyanto-EN.pdf`. Semua berkas di `public/` bisa diakses oleh pengunjung.
+
+Tanpa Sanity, edit konten di `lib/sample.ts`, terjemahan tombol dan judul di `lib/portfolio.ts`, serta empat langkah proses kerja di `components/highlights.tsx`. Menu **Prestasi** dan bagian setelah **Proyek pilihan** muncul ketika ada proyek dengan kolom `award` terisi. Tahun diambil dari `awardYear`. Setiap prestasi tertaut ke studi kasus proyek tersebut.
 
 ## Hubungkan Sanity
 
@@ -28,13 +34,13 @@ Buat token Editor di Sanity dan isi `SANITY_WRITE_TOKEN` di `.env.local`. Jalank
 npm run sanity:seed
 ```
 
-Seed mengunggah foto profil dan gambar proyek, lalu membuat dokumen awal dengan ID tetap. Entri yang sudah ada atau punya draf akan dilewati. Token tulis hanya diperlukan saat impor awal dan dapat dicabut setelahnya.
+Seed mengunggah foto profil, gambar proyek, galeri, dan gambar sertifikat, lalu membuat dokumen awal dengan ID tetap. Entri yang sudah ada atau punya draf akan dilewati. Untuk proyek yang sudah ada, isi kolom baru seperti prestasi, tahun, dan hasil melalui Studio. Token tulis hanya diperlukan saat impor awal dan dapat dicabut setelahnya.
 
 ### Edit dan terbitkan
 
-- **Profil & foto** untuk nama, posisi, ringkasan, foto, cover, kontak, dan metadata SEO. Klik bidang **Foto profil** untuk mengganti gambar.
+- **Profil & foto** untuk nama, posisi, ringkasan, foto, cover, ketersediaan kerja, kontak, dan metadata SEO. Tautan LinkedIn, Behance, serta WhatsApp Bisnis hanya tampil bila diisi. Klik bidang **Foto profil** untuk mengganti gambar.
 - **Teks website** untuk judul bagian, navigasi, tombol, dan teks singkat Indonesia serta Inggris.
-- **Proyek** untuk menambah proyek, gambar, tautan, kontribusi, teknologi, dan isi studi kasus. Gunakan **Generate** pada alamat studi kasus, lalu cek alamatnya sebelum terbit.
+- **Proyek** untuk menambah proyek, galeri, tautan, kontribusi, teknologi, prestasi, tahun, dan studi kasus. Isi tantangan, pendekatan di bagian **Isi studi kasus**, dan hasil. Gunakan **Generate** pada alamat studi kasus, lalu cek alamatnya sebelum terbit.
 - **Pengalaman** untuk magang, organisasi, dan kegiatan relawan. Linimasa tersusun dari bulan mulai terbaru.
 - **Kelompok keahlian** untuk menambah kategori atau entri pada kategori yang sudah ada.
 - **Sertifikasi & pelatihan** untuk judul, tanggal, gambar sertifikat, dan tautan verifikasi. Gambar yang diunggah dapat dibuka dari kartu sertifikat.
@@ -42,7 +48,13 @@ Seed mengunggah foto profil dan gambar proyek, lalu membuat dokumen awal dengan 
 
 Lengkapi kedua kolom bahasa, lalu pilih **Publish**. Urutan proyek, kategori keahlian, dan testimoni mengikuti angka urutan. Sertifikat tersusun dari yang terbaru.
 
-## Deploy ke Vercel
+## Deployment otomatis
+
+Repositori `Chndraf/candrafolio` terhubung langsung ke Vercel. Setiap push ke `main` memicu build produksi. Jika build berhasil, Vercel menerbitkannya di [candrafolio.vercel.app](https://candrafolio.vercel.app). Jika gagal, periksa log di **Deployments** pada dasbor Vercel. Versi terakhir yang berhasil tetap aktif.
+
+Untuk mengubah konten, buka [Sanity Studio](https://candrafolio.vercel.app/studio) dan pilih **Publish**. Perubahan konten tidak memerlukan push. Situs memeriksa ulang cache setelah 60 detik saat halaman dikunjungi.
+
+### Menyiapkan proyek Vercel baru
 
 1. Impor repo ini sebagai proyek Next.js. Tambahkan `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, dan `NEXT_PUBLIC_SITE_URL` pada environment Production. Gunakan URL utama berawalan `https://` untuk `NEXT_PUBLIC_SITE_URL`.
 2. Untuk dataset privat, tambahkan `SANITY_READ_TOKEN` sebagai variabel server. Studio menggunakan login Sanity masing-masing editor.

@@ -29,7 +29,7 @@ export function PortfolioMotion() {
       root.addEventListener('pointerleave', hide, options)
       window.addEventListener('blur', hide, options)
 
-      for (const card of root.querySelectorAll<HTMLElement>('.primary-action, .portrait, .skill-panel, .credential-list li, .quote-card')) {
+      for (const card of root.querySelectorAll<HTMLElement>('.primary-action, .portrait-stage, .skill-panel, .quote-card')) {
         card.addEventListener('pointermove', event => {
           if (event.pointerType !== 'mouse') return
           const rect = card.getBoundingClientRect()
@@ -52,13 +52,17 @@ export function PortfolioMotion() {
       smooth.on('scroll', ScrollTrigger.update)
       const intro = root.querySelector('.intro')
       if (intro) {
+        const mobile = matchMedia('(max-width: 540px)')
         for (const layer of intro.querySelectorAll<HTMLElement>('[data-parallax]')) {
-          gsap.to(layer, {
-            y: Number(layer.dataset.parallax), ease: 'none',
-            scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true },
+          const { parallax, mobileParallax = parallax } = layer.dataset
+          gsap.fromTo(layer, { y: 0 }, {
+            y: () => Number(mobile.matches ? mobileParallax : parallax),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: intro, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true,
+            },
           })
         }
-
         const disc = intro.querySelector('.orbit-disc')
         if (disc) gsap.to(disc, {
           rotateY: 180, ease: 'none',
@@ -73,18 +77,43 @@ export function PortfolioMotion() {
         })
       }
 
-      for (const step of root.querySelectorAll('.track li:not(:last-child)')) {
+      for (const row of root.querySelectorAll('.awards li')) {
+        const rect = row.getBoundingClientRect()
+        if (stopFlip && rect.bottom > 0 && rect.top < window.innerHeight) continue
+        const emblem = row.querySelector('.laurel')
+        const reveal = gsap.timeline({
+          scrollTrigger: { trigger: row, start: 'top 94%', toggleActions: 'play none none reverse' },
+          defaults: { ease: 'power3.out' },
+        })
+        reveal.from(row, { '--line-scale': 0, duration: .8 })
+          .from(row.querySelectorAll('strong, .award-project, time, .award-arrow, .award-preview'),
+            { opacity: 0, y: 16, duration: .52, stagger: .055 }, 0)
+        if (emblem) reveal.from(emblem, { scale: .7, rotation: -14, opacity: 0, duration: .6 }, 0)
+      }
+
+      const process = root.querySelector('.process ol')
+      if (process) gsap.fromTo(process, { '--progress': 0 }, {
+        '--progress': 1, ease: 'none',
+        scrollTrigger: { trigger: process, start: 'top 88%', end: 'bottom 65%', scrub: true },
+      })
+
+      for (const step of root.querySelectorAll('.route-segment')) {
         gsap.fromTo(step, { '--trace-ratio': 0 }, {
           '--trace-ratio': 1, ease: 'none',
-          scrollTrigger: { trigger: step, start: 'top 83%', end: 'bottom 72%', scrub: true },
+          scrollTrigger: { trigger: step, start: 'top 68%', end: 'bottom 68%', scrub: true },
         })
       }
 
       const reveals = root.querySelectorAll(
-        '.hero > *, .work > *, .career-intro, .track li, .tools > h2, .skill-panel, ' +
-        '.credentials > h2, .credential-list li, .testimonials > *, .contact > *, .case-section'
+        '.hero, .work > *, .awards > h2, .tools > h2, .skill-panel, ' +
+        '.credentials > h2, .credential-browser, .testimonials > *, .contact > *, .case-section'
       )
-      for (const item of reveals) {
+      // Keep visible content readable while the language label flips.
+      const targets = stopFlip ? Array.from(reveals).filter(item => {
+        const rect = item.getBoundingClientRect()
+        return rect.bottom <= 0 || rect.top >= window.innerHeight
+      }) : reveals
+      for (const item of targets) {
         gsap.from(item, {
           opacity: 0, y: 32, duration: .72, ease: 'power3.out',
           scrollTrigger: {
@@ -94,10 +123,15 @@ export function PortfolioMotion() {
         })
       }
 
-      const track = root.querySelector('.track')
-      const observer = new ResizeObserver(() => ScrollTrigger.refresh())
-      if (track) observer.observe(track)
+      // Recalculate the curves when accordion heights settle, including swaps of equal total height.
+      let refresh: number
+      const observer = new ResizeObserver(() => {
+        window.clearTimeout(refresh)
+        refresh = window.setTimeout(() => ScrollTrigger.refresh(), 80)
+      })
+      root.querySelectorAll('.track li, .work-grid').forEach(step => observer.observe(step))
       return () => {
+        window.clearTimeout(refresh)
         observer.disconnect()
         smooth.destroy()
       }

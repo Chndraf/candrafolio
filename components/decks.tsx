@@ -6,16 +6,16 @@ import { local, type Locale, type Project, type SiteCopy, type Testimonial } fro
 import { Artwork } from './artwork'
 
 export function ProjectDeck({ projects, locale, copy }: { projects: Project[]; locale: Locale; copy: SiteCopy }) {
-  const [active, setActive] = useState(0)
+  const [{ active, previous }, select] = useState({ active: 0, previous: -1 })
   const [turned, setTurned] = useState(false)
   const deckId = useId()
   const project = projects[active] ?? projects[0]
   if (!project) return null
 
-  return <div className="work-grid">
+  return <div className="work-grid" data-switched={previous !== -1}>
     <div className="project-index" role="group" aria-label={copy.pickProject}>
       {projects.map((item, index) => <button type="button" key={item._id} aria-pressed={item === project} onClick={() => {
-        setActive(index)
+        if (index !== active) select({ active: index, previous: active })
         setTurned(false)
       }}>{item.name}</button>)}
     </div>
@@ -23,7 +23,10 @@ export function ProjectDeck({ projects, locale, copy }: { projects: Project[]; l
       {projects.map((item, index) => {
         const depth = (index - projects.indexOf(project) + projects.length) % projects.length
         const current = depth === 0
-        return <div className="deck-card" key={item._id} data-depth={depth} aria-hidden={!current} hidden={depth >= 3}>
+        // Keep the departing card mounted even when it moves outside the three-card stack.
+        const leaving = index === previous && !current
+        return <div className="deck-card" key={item._id} data-depth={depth >= 3 ? 'off' : depth}
+          data-leaving={leaving} aria-hidden={!current} hidden={depth >= 3 && !leaving}>
           <div className="faces">
             <div className="project-front" aria-hidden={!current || turned}>
               {item.image?.src ? <Artwork image={item.image} locale={locale} label={item.name}
@@ -37,13 +40,13 @@ export function ProjectDeck({ projects, locale, copy }: { projects: Project[]; l
         </div>
       })}
     </div>
-    <div className="project-info">
-      <div className="project-text" aria-live="polite">
+    <div className="project-info" aria-live="polite">
+      <div className="project-text" key={project._id}>
         <h3>{project.name}</h3>
         <p className="project-role">{local(project.role, locale)}</p>
         <p className="project-summary">{local(project.summary, locale)}</p>
       </div>
-      <div className="project-actions">
+      <div className="project-actions" key={`actions-${project._id}`}>
         <button type="button" className="case-toggle" aria-expanded={turned} aria-controls={deckId} onClick={() => setTurned(value => !value)}>
           {turned ? copy.returnImage : copy.contribution}
         </button>

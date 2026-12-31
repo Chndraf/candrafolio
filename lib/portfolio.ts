@@ -19,6 +19,10 @@ export interface Profile {
   location?: string
   email?: string
   github?: string
+  linkedin?: string
+  behance?: string
+  whatsapp?: string
+  availability?: Localized
   photo?: Media
   showCover?: boolean
   coverTitle?: Localized
@@ -35,6 +39,12 @@ export interface Project {
   summary: Localized
   contribution: Localized
   caseStudy?: Localized
+  challenge?: Localized
+  outcome?: Localized
+  award?: Localized
+  awardYear?: number
+  source?: string
+  gallery?: Media[]
   stack?: string[]
   image?: Media
   link?: string
@@ -101,6 +111,9 @@ export function monthLabel(value: string, locale: Locale) {
 
 export const messages = {
   id: {
+    top: 'Kembali ke atas', awards: 'Prestasi', awardsTitle: 'Prestasi & penghargaan', process: 'Proses', processTitle: 'Proses kerja',
+    download: 'Unduh CV', copyEmail: 'Salin email', copied: 'Email disalin', source: 'Kode sumber',
+    challenge: 'Tantangan', approach: 'Pendekatan', outcome: 'Hasil', gallery: 'Galeri proyek',
     nav: 'Navigasi portofolio', lang: 'Bahasa', projects: 'Proyek', viewWork: 'Lihat proyek',
     work: 'Proyek pilihan', pickProject: 'Pilih proyek', contribution: 'Lihat kontribusi',
     returnImage: 'Kembali ke cuplikan', myRole: 'Kontribusi saya', caseStudy: 'Baca studi kasus',
@@ -114,6 +127,9 @@ export const messages = {
     repo: 'GitHub', stack: 'Teknologi', genericDescription: 'Portofolio frontend dan UI/UX Candra Febriyanto.',
   },
   en: {
+    top: 'Back to top', awards: 'Awards', awardsTitle: 'Awards & recognition', process: 'Process', processTitle: 'How I work',
+    download: 'Download CV', copyEmail: 'Copy email', copied: 'Email copied', source: 'Source code',
+    challenge: 'Challenge', approach: 'Approach', outcome: 'Outcome', gallery: 'Project gallery',
     nav: 'Portfolio navigation', lang: 'Language', projects: 'Projects', viewWork: 'See my work',
     work: 'Selected work', pickProject: 'Choose a project', contribution: 'See my contribution',
     returnImage: 'Back to screenshot', myRole: 'My contribution', caseStudy: 'Read the case study',

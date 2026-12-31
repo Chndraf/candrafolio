@@ -30,17 +30,22 @@
       background: radial-gradient(ellipse 65% 460px at 50% 245px, #424242, #151515 80%);
       text-align: center;
       padding: clamp(85px, 17vw, 224px) var(--gutter) 0;
-      transition: opacity 1300ms ease;
+      --cover-time: 2500ms;
+      animation: cover-exit var(--cover-time) ease-in-out forwards;
     }
-    #candra-portfolio-revision .opening-cover.is-leaving { opacity: 0; }
+    @keyframes cover-exit {
+      0%, 80% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
     #candra-portfolio-revision .cover-title { font: 400 clamp(49px, 9.5vw, 113px)/.95 var(--serif); letter-spacing: -.035em; }
     #candra-portfolio-revision .cover-role { margin-top: 15px; color: #dedede; font-size: 15px; }
     #candra-portfolio-revision .opening-cover p {
-      animation: cover-blur-in 1200ms cubic-bezier(.22,.65,.3,1) both;
+      animation: cover-focus var(--cover-time) cubic-bezier(.3,0,.25,1) both;
     }
-    @keyframes cover-blur-in {
-      from { opacity: 0; filter: blur(14px); transform: translateY(10px); }
-      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    @keyframes cover-focus {
+      0% { opacity: 0; filter: blur(14px); transform: translateY(10px); }
+      29%, 69% { opacity: 1; filter: blur(0); transform: translateY(0); }
+      98%, 100% { opacity: 0; filter: blur(14px); transform: translateY(-7px); }
     }
     #candra-portfolio-revision .intro {
       position: relative;
@@ -242,24 +247,6 @@
     #candra-portfolio-revision .case-toggle:hover { background: #ddd; text-decoration: underline; text-underline-offset: 3px; }
     #candra-portfolio-revision .link-plain { text-decoration: underline; text-underline-offset: 4px; }
     #candra-portfolio-revision .link-plain:hover { text-decoration-thickness: 2px; }
-    #candra-portfolio-revision .workshop { padding: clamp(35px, 6vw, 70px) var(--gutter); background: linear-gradient(135deg, #1b1b1b, #0d0d0d 65%); }
-    #candra-portfolio-revision .career { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 21px 40px; }
-    #candra-portfolio-revision .track { --trace-ratio: 1; list-style: none; position: relative; padding-left: 23px; display: grid; gap: 6px; }
-    #candra-portfolio-revision .track li:not(:last-child)::after { content: ''; position: absolute; left: -19px; top: 24px; bottom: -30px; width: 2px; background: linear-gradient(#929292, #eee); transform: scaleY(var(--trace-ratio)); transform-origin: top; }
-    #candra-portfolio-revision .track li { position: relative; }
-    #candra-portfolio-revision .track li::before { content: ''; position: absolute; z-index: 1; left: -23px; top: 20px; background: #181818; width: 10px; height: 10px; border: 1px solid #c1c1c1; border-radius: 50%; }
-    #candra-portfolio-revision .track li:has(details[open])::before { background: #eee; box-shadow: 0 0 0 3px #454545; }
-    #candra-portfolio-revision .career-intro p { margin-top: 12px; color: var(--muted); max-width: 29ch; }
-    #candra-portfolio-revision .track details { border-bottom: 1px solid var(--rule); }
-    #candra-portfolio-revision .track summary { min-height: 44px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1px 12px; padding: 9px 1px 10px; list-style: none; }
-    #candra-portfolio-revision .track summary::-webkit-details-marker { display: none; }
-    #candra-portfolio-revision .track summary::after { content: ''; grid-area: 1 / 2; align-self: center; width: 8px; height: 8px; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); margin: 0 5px 3px; }
-    #candra-portfolio-revision .track details[open] summary::after { transform: rotate(225deg); margin-top: 7px; }
-    #candra-portfolio-revision .track summary:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-    #candra-portfolio-revision .track summary strong { grid-column: 1; font-size: 16px; letter-spacing: -.02em; }
-    #candra-portfolio-revision .track summary span { grid-column: 1; }
-    #candra-portfolio-revision .route-meta, #candra-portfolio-revision .track p { font-size: 13px; color: var(--muted); }
-    #candra-portfolio-revision .track p { padding: 0 17px 13px 1px; }
     #candra-portfolio-revision .tools { padding: clamp(36px, 6vw, 66px) var(--gutter); color: #f5f5f5; background: linear-gradient(145deg, #151515, #242424); }
     #candra-portfolio-revision .tool-groups { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: clamp(22px, 4vw, 38px); }
     #candra-portfolio-revision .skill-panel { border: 1px solid #4a4a4a; background: #1a1a1a; }
@@ -268,11 +255,6 @@
     #candra-portfolio-revision .skill-panel dt { font-size: 14px; font-weight: 700; }
     #candra-portfolio-revision .skill-panel dd { margin-top: 2px; font-size: 13px; color: #d5d5d5; }
     #candra-portfolio-revision .credentials { padding: clamp(36px, 6vw, 66px) var(--gutter); background: linear-gradient(155deg, #171717, #0d0d0d); }
-    #candra-portfolio-revision .credential-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px 17px; list-style: none; padding: 0; margin-top: clamp(20px, 4vw, 38px); }
-    #candra-portfolio-revision .credential-list li { display: grid; align-content: start; gap: 7px; }
-    #candra-portfolio-revision .credential-image { display: grid; place-items: center; text-align: center; padding: 12px; aspect-ratio: 1.55; border: 1px dashed #8a8a8a; color: var(--muted); background: linear-gradient(140deg, #2d2d2d, #1a1a1a); font-size: 13px; }
-    #candra-portfolio-revision .credential-list h3 { font-size: 16px; line-height: 1.3; }
-    #candra-portfolio-revision .credential-list time { color: var(--muted); font-size: 13px; white-space: nowrap; }
     #candra-portfolio-revision .testimonials { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: 18px 38px; padding: clamp(35px,6vw,65px) var(--gutter); background: radial-gradient(ellipse at 90% 15%, #2e2e2e, #141414 68%); border-top: 1px solid var(--rule); }
     #candra-portfolio-revision .quote-stack { --deck-spread: 1; display: grid; isolation: isolate; padding: 0 27px 32px 0; }
     #candra-portfolio-revision .quote-card { grid-area: 1 / 1; display: grid; align-content: space-between; gap: 22px; padding: clamp(18px,3.8vw,40px); border: 1px solid #666; border-radius: 8px; background: linear-gradient(140deg, #333, #1c1c1c 75%); transition: background-color 430ms ease; }
@@ -317,8 +299,7 @@
       #candra-portfolio-revision .project-deck { width: min(100%, 580px); margin-top: 9px; }
       #candra-portfolio-revision .deck-card { inset: 11% 18% 3% 4%; }
       #candra-portfolio-revision .project-deck { --deck-angle: 10deg; }
-      #candra-portfolio-revision .career { grid-template-columns: minmax(0,1fr); }
-      #candra-portfolio-revision .tool-groups, #candra-portfolio-revision .credential-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #candra-portfolio-revision .tool-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
       #candra-portfolio-revision .testimonials { grid-template-columns: minmax(0,1fr); }
       #candra-portfolio-revision .contact { grid-template-columns: minmax(0,1fr); }
     }
@@ -333,8 +314,7 @@
       #candra-portfolio-revision .orbit-disc { top: 29%; left: auto; right: 5%; opacity: .33; }
       #candra-portfolio-revision .deck-card { inset-inline: 1% 14%; }
       #candra-portfolio-revision .tool-groups { grid-template-columns: minmax(0, 1fr); }
-      #candra-portfolio-revision .credential-list { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #candra-portfolio-revision :is(.faces,.opening-cover,.quote-card) { transition: none; }
+      #candra-portfolio-revision :is(.faces,.quote-card) { transition: none; }
     }

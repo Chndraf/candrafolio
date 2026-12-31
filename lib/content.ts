@@ -12,12 +12,13 @@ const client = projectId ? createClient({
 const imageFields = `alt, "src":asset->url, "width":asset->metadata.dimensions.width, "height":asset->metadata.dimensions.height`
 const portfolioQuery = `{
   "profile": *[_id == "profile" && _type == "profile"][0]{
-    _id, name, role, intro, location, email, github, showCover, coverTitle, coverSubtitle, seoTitle, seoDescription,
+    _id, name, role, intro, location, email, github, linkedin, behance, whatsapp, availability, showCover, coverTitle, coverSubtitle, seoTitle, seoDescription,
     "photo": select(defined(photo.asset) => photo{${imageFields}})
   },
   "siteCopy": *[_id == "siteCopy" && _type == "siteCopy"][0],
   "projects": *[_type == "project" && defined(slug.current)] | order(coalesce(order,100) asc, _createdAt asc){
-    _id, "slug":slug.current, name, role, summary, contribution, caseStudy, stack, link, linkLabel, order,
+    _id, "slug":slug.current, name, role, summary, contribution, caseStudy, challenge, outcome, award, awardYear, source,
+    "gallery": gallery[defined(asset)]{${imageFields}}, stack, link, linkLabel, order,
     "image": select(defined(image.asset) => image{${imageFields}})
   },
   "experiences": *[_type == "experience"] | order(start desc, _createdAt asc){ _id, organization, role, start, end, description },

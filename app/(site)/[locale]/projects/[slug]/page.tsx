@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@/components/arrow-up-right'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -53,15 +54,26 @@ export default async function ProjectPage({ params }: Props) {
       {project.image?.src && <figure className={`case-illustration${project.image.height > project.image.width ? ' case-tall' : ''}`}>
         <Artwork image={project.image} locale={locale} label={project.name} sizes="(max-width: 960px) 90vw, 960px" priority />
       </figure>}
-      <section className="case-section">
-        <h2>{copy.myRole}</h2>
-        <p>{local(project.contribution, locale)}</p>
-        {local(project.caseStudy, locale) && <p>{local(project.caseStudy, locale)}</p>}
-      </section>
+      <div className="case-story">
+        {[[copy.challenge, local(project.challenge, locale)], [copy.myRole, local(project.contribution, locale)],
+          [copy.approach, local(project.caseStudy, locale)], [copy.outcome, local(project.outcome, locale)]]
+          .map(([heading, body], i) => body && <section className="case-section" key={i}>
+            <h2>{heading}</h2><p>{body}</p>
+          </section>)}
+      </div>
+      {!!project.gallery?.length && <section className="case-gallery">
+        <h2>{copy.gallery}</h2>
+        <div>{project.gallery.map(image => <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer">
+          <Artwork image={image} locale={locale} label={project.name} sizes="(max-width: 720px) 90vw, 530px" />
+        </a>)}</div>
+      </section>}
       {(project.stack?.length ?? 0) > 0 && <section className="case-section">
         <h2>{copy.stack}</h2><ul className="case-stack">{project.stack?.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
       </section>}
+      <div className="case-actions">
       {project.link && <a className="primary-action" href={project.link} target="_blank" rel="noopener noreferrer">{local(project.linkLabel, locale) || copy.offsite}</a>}
+      {project.source && <a className="link-plain" href={project.source} target="_blank" rel="noopener noreferrer">{copy.source} <ArrowUpRight /></a>}
+      </div>
     </main>
     <Contact profile={data.profile} copy={copy} />
     <PortfolioMotion />

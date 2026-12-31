@@ -26,3 +26,6 @@ export const studioConfig = projectId ? defineConfig({
     ]),
   })],
 }) : null
+
+// The Sanity CLI loads the default export when validating the embedded Studio.
+export default studioConfig

@@ -43,14 +43,15 @@ async function seed() {
 
   for (const project of data.projects) {
     if (exists(project._id)) continue
-    const { image, slug, ...fields } = project
-    transaction.createIfNotExists({ ...fields, _type: 'project', slug: { _type: 'slug', current: slug }, image: await upload(image) })
+    const { image, slug, gallery, ...fields } = project
+    const photos = await Promise.all((gallery ?? []).map(async (item, index) => ({ ...await upload(item), _key: 'photo-' + index })))
+    transaction.createIfNotExists({ ...fields, _type: 'project', slug: { _type: 'slug', current: slug }, gallery: photos, image: await upload(image) })
   }
   for (const item of data.experiences) if (!exists(item._id)) transaction.createIfNotExists({ ...item, _type: 'experience' })
   for (const group of data.skillGroups) if (!exists(group._id)) transaction.createIfNotExists({
     ...group, _type: 'skillGroup', skills: group.skills.map(skill => ({ ...skill, _type: 'skill' })),
   })
-  for (const item of data.credentials) if (!exists(item._id)) transaction.createIfNotExists({ ...item, _type: 'credential' })
+  for (const item of data.credentials) if (!exists(item._id)) transaction.createIfNotExists({ ...item, _type: 'credential', image: await upload(item.image) })
 
   const revouFile = process.env.SANITY_SEED_REVOU_IMAGE
   if (revouFile && !existing.has('drafts.credential-revou')) {

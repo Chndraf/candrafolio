@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CF">
+  <style>
+    @media (prefers-color-scheme: light) { g { fill: #111; } }
+  </style>
+  <g fill="#faf9f5">
+    <path d="M17.25 5H16C8.7 5 3.5 10.3 3.5 17.4 3.5 23 7.1 27 12.25 27l1-4.5C10 22.5 8 20.4 8 17.2c0-4.5 3.4-7.7 8.25-7.7z"/>
+    <path d="M19.5 5H30l-1 4.5h-6l-1 4.5h5l-1 4.25h-5L19 27h-4.5z"/>
+  </g>
+</svg>
