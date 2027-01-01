@@ -31,12 +31,11 @@ const credentials: Credential[] = [
 
 export const samplePortfolio: Portfolio = {
   profile: {
-    _id: 'profile', name: 'Candra Febriyanto', role: text('Frontend Developer', 'Frontend Developer'),
+    _id: 'profile', name: 'Candra Febriyanto', role: text('Web Developer', 'Web Developer'),
     intro: text(
-      'Saya Candra, frontend developer dan desainer UI/UX yang membuat prototipe interaktif di Figma dan membangun website responsif dengan React.',
-      'I’m Candra, a frontend developer and UI/UX designer. I create interactive prototypes in Figma and build responsive websites with React.',
+      'Saya Candra, web developer dan mahasiswa D4 Manajemen Informatika UNESA. Saya membangun antarmuka dengan React dan Next.js, menggunakan Blade dan Laravel di Precision Tasker, serta membuat prototipe interaktif di Figma.',
+      'I’m Candra, a web developer and Informatics Management student at UNESA. I build interfaces with React and Next.js, use Blade and Laravel in Precision Tasker, and create interactive prototypes in Figma.',
     ),
-    availability: text('Terbuka untuk kerja jarak jauh dan paruh waktu', 'Open to remote and part-time roles'),
     location: 'Jombang, Indonesia', email: 'febriyantocandra05@gmail.com', github: 'https://github.com/Chndraf', showCover: true,
     photo: media('portrait', 440, 550, text('Potret Candra Febriyanto', 'Portrait of Candra Febriyanto')),
   },
@@ -59,7 +58,7 @@ export const samplePortfolio: Portfolio = {
       _id: 'project-usaha-kita', slug: 'usaha-kita', order: 20, name: 'Usaha Kita',
       role: text('UI/UX Designer · Finalis GEMASTIK 2026', 'UI/UX Designer · GEMASTIK 2026 finalist'),
       summary: text('Prototipe kasir dan pencatatan keuangan untuk UMKM.', 'A point-of-sale and bookkeeping prototype for small businesses.'),
-      contribution: text('Saya merancang pembayaran tunai dan QRIS, lalu memakai Figma Variables untuk menyimulasikan hasil transaksi.', 'I designed the cash and QRIS flows and used Figma variables to simulate payment outcomes.'),
+      contribution: text('Dalam tim lomba yang beranggotakan tiga orang, saya merancang dan membuat sendiri seluruh prototipe interaktif di Figma, dari pemetaan alur hingga simulasi transaksi tunai dan QRIS.', 'In our three-person competition team, I independently designed and built the entire interactive Figma prototype, from mapping user flows to simulating cash and QRIS payments.'),
       caseStudy: text('Prototipe menghubungkan transaksi, persediaan, pengeluaran, serta laporan laba rugi. Saya menggunakan logika kondisional di Figma untuk memperlihatkan respons antarmuka terhadap pilihan pengguna.', 'The prototype connects transactions, inventory, expenses, and profit and loss reports. I used conditional logic in Figma to show how the interface responds to user choices.'),
       award: text('Finalis GEMASTIK', 'GEMASTIK finalist'), awardYear: 2026,
       challenge: text('Pemilik usaha kecil perlu melayani pembeli sambil mencatat penjualan dan memantau stok. Bagaimana agar pencatatan tidak memperlambat transaksi?', 'Small business owners need to serve customers while recording sales and tracking stock. How can a checkout flow keep records without slowing down a sale?'),
@@ -80,7 +79,7 @@ export const samplePortfolio: Portfolio = {
     },
     {
       _id: 'project-candrafolio', slug: 'candrafolio', order: 40, name: 'Candrafolio',
-      role: text('Frontend Developer · Proyek pribadi', 'Frontend Developer · Personal project'),
+      role: text('Web Developer · Proyek pribadi', 'Web Developer · Personal project'),
       summary: text('Portofolio dua bahasa dengan animasi interaktif dan konten yang bisa dikelola di Sanity.', 'A bilingual portfolio with interactive motion and content management in Sanity.'),
       contribution: text('Membangun antarmuka responsif dengan React dan Next.js, dari galeri proyek hingga linimasa pengalaman.', 'Built a responsive React and Next.js interface, from the project gallery to the career timeline.'),
       challenge: text('Pergantian bahasa memicu animasi pada ratusan huruf. Pengunjung juga bisa kehilangan posisi saat membaca pengalaman.', 'Switching languages animated hundreds of characters and could move readers away from their place on the timeline.'),
@@ -106,6 +105,7 @@ export const samplePortfolio: Portfolio = {
       ['HTML, CSS & Tailwind CSS', 'Tata letak dan styling responsif.', 'Responsive page layout and styling.'],
       ['JavaScript & TypeScript', 'Interaksi antarmuka dan kode bertipe.', 'Interface interactions and typed code.'],
       ['React & Next.js', 'Komponen yang dapat digunakan ulang dan halaman web.', 'Reusable components and web pages.'],
+      ['Blade', 'Template antarmuka untuk dasbor, daftar tugas, dan formulir Precision Tasker.', 'Interface templates for the Precision Tasker dashboard, task list, and forms.'],
     ]),
     group('skills-design', 20, text('Desain & prototipe', 'Design & prototyping'), [
       ['Figma', 'Wireframe, user flow, dan prototipe interaktif.', 'Wireframes, user flows, and interactive prototypes.'],
@@ -116,6 +116,7 @@ export const samplePortfolio: Portfolio = {
       ['Node.js & Express', 'Logika server dan REST API.', 'Server-side logic and REST APIs.'],
       ['SQL', 'Kueri dan pengelolaan data relasional.', 'Querying and organizing relational data.'],
       ['REST API', 'Menghubungkan layanan seperti Groq untuk MagicFlex.', 'Connecting services such as Groq for MagicFlex.'],
+      ['PHP & Laravel', 'Logika pengelolaan tugas dan penyimpanan data dengan Eloquent di Precision Tasker.', 'Task management logic and data persistence with Eloquent in Precision Tasker.'],
     ]),
     group('skills-tools', 40, text('Perangkat kerja', 'Development tools'), [
       ['Git & GitHub', 'Kontrol versi dan kolaborasi kode.', 'Version control and code collaboration.'],
