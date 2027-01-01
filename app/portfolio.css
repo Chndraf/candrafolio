@@ -261,7 +261,7 @@
     #candra-portfolio-revision .quote-card[data-rank='0'] { z-index: 3; }
     #candra-portfolio-revision .quote-card[data-rank='1'] { z-index: 2; transform: translate(calc(11px * var(--deck-spread)), calc(13px * var(--deck-spread))) rotate(calc(1.5deg * var(--deck-spread))) scale(.98); background: #303030; }
     #candra-portfolio-revision .quote-card[data-rank='2'] { z-index: 1; transform: translate(calc(22px * var(--deck-spread)), calc(24px * var(--deck-spread))) rotate(calc(3deg * var(--deck-spread))) scale(.96); background: #242424; }
-    #candra-portfolio-revision .quote-card[aria-hidden='true'] > * { visibility: hidden; }
+    #candra-portfolio-revision .quote-card[aria-hidden='true'] > * { display: none; }
     #candra-portfolio-revision .quote-card blockquote { font: 400 clamp(24px, 3.4vw, 38px)/1.11 var(--serif); }
     #candra-portfolio-revision .quote-card figcaption { display: grid; gap: 2px; font-size: 14px; }
     #candra-portfolio-revision .quote-card figcaption span { color: var(--muted); }
